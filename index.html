@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aoki Family English｜家族みんなで、英語を楽しもう。経堂の英会話教室</title>
+  <meta name="description" content="東京都世田谷区経堂の家族向け英会話教室。キッズ・ママ・パパ、家族みんなで通える3つのプラン。無料体験レッスン受付中。">
+  <meta name="keywords" content="英会話教室,経堂,世田谷区,キッズ英語,家族英会話,子供英語,英語教室">
+
+  <!-- OGP -->
+  <meta property="og:title" content="Aoki Family English｜家族みんなで、英語を楽しもう。">
+  <meta property="og:description" content="東京都世田谷区経堂の家族向け英会話教室。お子さまから大人まで、笑顔あふれるレッスンをお届けします。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aoki-family-english.example.com/">
+  <meta property="og:image" content="https://aoki-family-english.example.com/assets/img/ogp.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🌿</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Aoki Family English",
+    "description": "東京都世田谷区経堂の家族向け英会話教室。キッズ・ママ・パパ、家族みんなで通える3つのプラン。",
+    "url": "https://aoki-family-english.example.com/",
+    "telephone": "03-XXXX-XXXX",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "経堂2-5-8 AOKIビル 2F",
+      "addressLocality": "世田谷区",
+      "addressRegion": "東京都",
+      "postalCode": "156-0052",
+      "addressCountry": "JP"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.6482,
+      "longitude": 139.6382
+    },
+    "openingHours": ["Mo-Fr 10:00-19:00", "Sa 09:00-17:00"],
+    "sameAs": []
+  }
+  </script>
+</head>
+<body>
+
+<!-- Skip Link -->
+<a href="#main" class="skip-link">メインコンテンツへスキップ</a>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="header" role="banner">
+  <div class="header__inner">
+    <a href="#hero" class="header__logo" aria-label="Aoki Family English トップ">
+      <img src="assets/img/logo.svg" alt="Aoki Family English" width="180" height="40">
+    </a>
+    <nav class="header__nav" aria-label="メインナビゲーション">
+      <div class="header__links">
+        <a href="#course" class="header__link">コース</a>
+        <a href="#teacher" class="header__link">講師</a>
+        <a href="#price" class="header__link">料金</a>
+        <a href="#access" class="header__link">アクセス</a>
+        <a href="#cta" class="header__link">お問い合わせ</a>
+      </div>
+      <button class="btn btn--primary btn--sm header__cta" data-open-booking aria-label="無料体験レッスンに申し込む">無料体験</button>
+    </nav>
+    <button class="header__hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="drawer" id="drawer" role="dialog" aria-label="モバイルメニュー">
+  <a href="#course" class="drawer__link">コース</a>
+  <a href="#teacher" class="drawer__link">講師</a>
+  <a href="#price" class="drawer__link">料金</a>
+  <a href="#access" class="drawer__link">アクセス</a>
+  <a href="#cta" class="drawer__link">お問い合わせ</a>
+  <button class="btn btn--primary drawer__cta" data-open-booking>無料体験レッスン</button>
+</div>
+<div class="drawer-overlay" aria-hidden="true"></div>
+
+<!-- ============================================
+     MAIN
+     ============================================ -->
+<main id="main">
+
+<!-- ==========  1. HERO  ========== -->
+<section class="hero" id="hero">
+  <!-- Floating decorations -->
+  <span class="hero__deco hero__deco--1" aria-hidden="true">Hello!</span>
+  <span class="hero__deco hero__deco--2" aria-hidden="true">ABC</span>
+  <span class="hero__deco hero__deco--3" aria-hidden="true">Fun!</span>
+  <!-- Hand-drawn star accent -->
+  <svg class="hero__star" aria-hidden="true" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2l2 10h10l-8 6 3 10-8-6-8 6 3-10-8-6h10z" fill="#FFD54F" opacity=".6"/>
+  </svg>
+
+  <div class="hero__inner">
+    <div class="hero__content fade-in">
+      <p class="hero__en">Learn, Laugh, Grow Together.</p>
+      <h1 class="hero__title">家族みんなで、<br>英語を楽しもう。</h1>
+      <p class="hero__sub">お子さまから大人まで。<br>笑顔あふれるレッスンをお届けします。</p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" data-open-booking>無料体験レッスンに申し込む</button>
+        <a href="#course" class="btn btn--ghost">コースを見る</a>
+      </div>
+    </div>
+    <div class="hero__visual fade-in">
+      <div class="hero__img-wrap">
+        <img src="assets/img/hero.jpg" alt="親子で笑顔の英会話レッスン風景" width="800" height="600" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave: Hero → Concept -->
+  <div class="wave-divider" aria-hidden="true" style="position:absolute;bottom:-1px;left:0;right:0;">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 32C240 72 480 8 720 40S1200 72 1440 24V80H0Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ==========  2. CONCEPT  ========== -->
+<section class="concept" id="concept">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">About Us</span>
+      <span class="section-heading__ja">わたしたちのこと</span>
+      <span class="section-heading__wave" aria-hidden="true"></span>
+    </header>
+    <div class="concept__inner">
+      <div class="concept__img fade-in">
+        <div class="concept__img-wrap">
+          <img src="assets/img/concept.jpg" alt="親子でレッスンを楽しむ温かい雰囲気" width="800" height="533" loading="lazy">
+        </div>
+      </div>
+      <div class="concept__text fade-in">
+        <h2 class="concept__catch">英語は<em>"勉強"</em>じゃない。<br>家族の<em>"あそび"</em>にする。</h2>
+        <p class="concept__desc">Aoki Family English は、お子さまから大人まで家族みんなで通える英会話教室です。歌やゲーム、ロールプレイを取り入れたレッスンで、楽しみながら自然にコミュニケーション力を育てます。家族が同じ時間に同じ場所で学ぶからこそ、英語が"特別なこと"ではなく"日常の一部"になります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========  3. COURSE  ========== -->
+<section class="course" id="course">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Course</span>
+      <span class="section-heading__ja">ライフスタイルに合わせて選べる3つのプラン</span>
+      <span class="section-heading__wave" aria-hidden="true"></span>
+    </header>
+    <div class="course__grid stagger">
+
+      <!-- Kids -->
+      <article class="course-card" data-course="kids" tabindex="0" role="button" aria-label="キッズプランの詳細を見る">
+        <div class="course-card__img">
+          <span class="course-card__badge course-card__badge--kids">Kids</span>
+          <img src="assets/img/course-kids.jpg" alt="子どもたちが笑顔でゲームを楽しむキッズレッスン" width="600" height="400" loading="lazy">
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">キッズプラン</h3>
+          <p class="course-card__target">対象: 3歳〜12歳</p>
+          <p class="course-card__desc">歌・ゲーム・絵本を通じて自然に英語を習得。年齢に応じたクラス分け。</p>
+          <span class="course-card__more">くわしく見る →</span>
+        </div>
+      </article>
+
+      <!-- Mothers -->
+      <article class="course-card" data-course="mothers" tabindex="0" role="button" aria-label="マザーズプランの詳細を見る">
+        <div class="course-card__img">
+          <span class="course-card__badge course-card__badge--mothers">Mothers</span>
+          <img src="assets/img/course-mothers.jpg" alt="お母さんたちがリラックスして会話するレッスン" width="600" height="400" loading="lazy">
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">マザーズプラン</h3>
+          <p class="course-card__target">対象: お母さん・女性</p>
+          <p class="course-card__desc">日常英会話・旅行英語・ママ友同士のグループレッスン。お子さま連れOK。</p>
+          <span class="course-card__more">くわしく見る →</span>
+        </div>
+      </article>
+
+      <!-- Fathers -->
+      <article class="course-card" data-course="fathers" tabindex="0" role="button" aria-label="ファザーズプランの詳細を見る">
+        <div class="course-card__img">
+          <span class="course-card__badge course-card__badge--fathers">Fathers</span>
+          <img src="assets/img/course-fathers.jpg" alt="お父さんと講師がカジュアルに会話するレッスン" width="600" height="400" loading="lazy">
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">ファザーズプラン</h3>
+          <p class="course-card__target">対象: お父さん・男性</p>
+          <p class="course-card__desc">ビジネス英語・日常英会話。家庭でも英語で会話できるお父さんに。</p>
+          <span class="course-card__more">くわしく見る →</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Wave: Course → Flow -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 48C360 16 720 56 1080 24S1440 48 1440 48V64H0Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ==========  4. FLOW  ========== -->
+<section class="flow" id="flow">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Flow</span>
+      <span class="section-heading__ja">レッスンの流れ</span>
+      <span class="section-heading__line" aria-hidden="true"></span>
+    </header>
+    <div class="flow__steps stagger">
+
+      <div class="flow-step">
+        <div class="flow-step__icon">
+          <span class="flow-step__num">1</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012 3.18 2 2 0 014 1h2.09a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2.01z"/></svg>
+        </div>
+        <h3 class="flow-step__title">お問い合わせ</h3>
+        <p class="flow-step__desc">Webフォームまたはお電話でお気軽にどうぞ</p>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step__icon">
+          <span class="flow-step__num">2</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3 class="flow-step__title">無料体験レッスン</h3>
+        <p class="flow-step__desc">実際のレッスンを体験。お子さまも一緒にどうぞ</p>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step__icon">
+          <span class="flow-step__num">3</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        </div>
+        <h3 class="flow-step__title">プラン選択・入会</h3>
+        <p class="flow-step__desc">ご家族のスタイルに合わせてプランをご提案</p>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step__icon">
+          <span class="flow-step__num">4</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="flow-step__title">レッスンスタート！</h3>
+        <p class="flow-step__desc">家族みんなで英語の冒険がはじまります</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========  5. TEACHER  ========== -->
+<section class="teacher dot-bg" id="teacher" style="background:var(--color-bg-warm);">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Teacher</span>
+      <span class="section-heading__ja">講師紹介</span>
+      <span class="section-heading__wave" aria-hidden="true"></span>
+    </header>
+    <div class="teacher__grid stagger">
+
+      <!-- Emily -->
+      <div class="teacher-card">
+        <div class="teacher-card__photo">
+          <img src="assets/img/teacher-emily.jpg" alt="講師エミリー・ジョンソンの笑顔のポートレート" width="400" height="400" loading="lazy" class="teacher-card__photo-inner">
+        </div>
+        <h3 class="teacher-card__name">エミリー・ジョンソン</h3>
+        <p class="teacher-card__name-en">Emily Johnson</p>
+        <p class="teacher-card__meta">アメリカ・オレゴン州出身<br>TESOL認定 ／ 来日10年</p>
+        <div class="teacher-card__msg">
+          <p>「英語はコミュニケーションの道具。間違いを恐れず、たくさん話して、たくさん笑いましょう！ Let's have fun together!」</p>
+        </div>
+      </div>
+
+      <!-- Mari -->
+      <div class="teacher-card">
+        <div class="teacher-card__photo">
+          <img src="assets/img/teacher-mari.jpg" alt="講師青木真理の笑顔のポートレート" width="400" height="400" loading="lazy" class="teacher-card__photo-inner">
+        </div>
+        <h3 class="teacher-card__name">青木 真理</h3>
+        <p class="teacher-card__name-en">Mari Aoki</p>
+        <p class="teacher-card__meta">東京都出身<br>英検1級 ／ TOEIC 950点</p>
+        <div class="teacher-card__msg">
+          <p>「私自身、子どもと一緒に英語を学び直した一人です。お母さんの気持ちがわかるからこそ、寄り添ったレッスンを心がけています。」</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========  6. PRICE  ========== -->
+<section class="price" id="price">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Price</span>
+      <span class="section-heading__ja">料金プラン</span>
+      <span class="section-heading__line" aria-hidden="true"></span>
+    </header>
+    <div class="price__grid stagger">
+
+      <!-- Kids -->
+      <div class="price-card">
+        <div class="price-card__head">
+          <div class="price-card__icon">🎨</div>
+          <h3 class="price-card__name">キッズプラン</h3>
+          <p class="price-card__target">3歳〜12歳</p>
+        </div>
+        <div class="price-card__body">
+          <div class="price-card__amount">
+            <span class="price-card__yen">¥8,800</span>
+            <span class="price-card__period">/ 月（税込）</span>
+          </div>
+          <ul class="price-card__list">
+            <li>週1回・50分</li>
+            <li>グループレッスン（最大6名）</li>
+            <li>教材費込み</li>
+            <li>年齢別クラス</li>
+            <li>イベント参加費込み</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mothers -->
+      <div class="price-card">
+        <div class="price-card__head">
+          <div class="price-card__icon">☕</div>
+          <h3 class="price-card__name">マザーズプラン</h3>
+          <p class="price-card__target">お母さん・女性</p>
+        </div>
+        <div class="price-card__body">
+          <div class="price-card__amount">
+            <span class="price-card__yen">¥9,900</span>
+            <span class="price-card__period">/ 月（税込）</span>
+          </div>
+          <ul class="price-card__list">
+            <li>週1回・60分</li>
+            <li>グループレッスン（最大4名）</li>
+            <li>教材費込み</li>
+            <li>お子さま同伴OK</li>
+            <li>ティータイム付き</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Fathers -->
+      <div class="price-card">
+        <div class="price-card__head">
+          <div class="price-card__icon">💼</div>
+          <h3 class="price-card__name">ファザーズプラン</h3>
+          <p class="price-card__target">お父さん・男性</p>
+        </div>
+        <div class="price-card__body">
+          <div class="price-card__amount">
+            <span class="price-card__yen">¥9,900</span>
+            <span class="price-card__period">/ 月（税込）</span>
+          </div>
+          <ul class="price-card__list">
+            <li>週1回・60分</li>
+            <li>グループレッスン（最大4名）</li>
+            <li>教材費込み</li>
+            <li>ビジネス英語対応</li>
+            <li>土曜クラスあり</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Family Pack -->
+    <div class="price__family fade-in">
+      <span class="price__family-badge">おすすめ</span>
+      <h3 class="price__family-title">ファミリーパック</h3>
+      <p class="price__family-desc">家族2名以上の同時入会で <strong>10% OFF</strong></p>
+      <p class="price__family-example">例: キッズ + マザーズ = ¥16,830<span style="font-size:14px;font-weight:400;color:var(--color-text-muted);">/ 月</span></p>
+    </div>
+
+    <p class="price__note">入会金 ¥5,500（税込）／ 体験レッスンは無料 ／ 退会はいつでも可能</p>
+  </div>
+</section>
+
+
+<!-- ==========  7. VOICE  ========== -->
+<section class="voice" id="voice">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Voice</span>
+      <span class="section-heading__ja">通っているご家族の声</span>
+      <span class="section-heading__wave" aria-hidden="true"></span>
+    </header>
+    <div class="voice__grid stagger">
+
+      <article class="voice-card">
+        <div class="voice-card__bubble">
+          <p class="voice-card__text">「息子が毎週『今日はエミリー先生の日？』と楽しみにしています。ゲーム感覚で覚えるので、家でも自然に英語が出てくるようになりました。」</p>
+          <div class="voice-card__stars" aria-label="5つ星評価">★★★★★</div>
+        </div>
+        <p class="voice-card__author">K.S さん（30代・お子さま5歳）</p>
+      </article>
+
+      <article class="voice-card">
+        <div class="voice-card__bubble">
+          <p class="voice-card__text">「子どもの習い事の送迎がてら通い始めましたが、今では私の方がハマっています（笑）。リラックスした雰囲気で、久しぶりに"自分の時間"を楽しめています。」</p>
+          <div class="voice-card__stars" aria-label="5つ星評価">★★★★★</div>
+        </div>
+        <p class="voice-card__author">M.T さん（40代・母親クラス参加）</p>
+      </article>
+
+      <article class="voice-card">
+        <div class="voice-card__bubble">
+          <p class="voice-card__text">「家族3人で通っています。夕食の会話に英語が混ざるようになって、子どもも大喜び。"家族の共通の話題"が増えたのが一番の収穫です。」</p>
+          <div class="voice-card__stars" aria-label="5つ星評価">★★★★★</div>
+        </div>
+        <p class="voice-card__author">Y.A さん（30代・ファミリーパック利用）</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========  8. GALLERY  ========== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Gallery</span>
+      <span class="section-heading__ja">教室のようす</span>
+      <span class="section-heading__line" aria-hidden="true"></span>
+    </header>
+    <div class="gallery__grid stagger">
+      <div class="gallery__item"><img src="assets/img/gallery-01.jpg" alt="キッズレッスン風景" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+      <div class="gallery__item"><img src="assets/img/gallery-02.jpg" alt="大人のグループレッスン風景" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+      <div class="gallery__item"><img src="assets/img/gallery-03.jpg" alt="明るい教室の内観" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+      <div class="gallery__item"><img src="assets/img/gallery-04.jpg" alt="教材コーナーと本棚" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+      <div class="gallery__item"><img src="assets/img/gallery-05.jpg" alt="クリスマスイベントの様子" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+      <div class="gallery__item"><img src="assets/img/gallery-06.jpg" alt="カラフルな英語教材" width="600" height="400" loading="lazy" class="gallery__img-inner"></div>
+    </div>
+  </div>
+
+  <!-- Wave: Gallery → FAQ -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 24C320 56 640 8 960 32S1440 24 1440 24V56H0Z" fill="#F9FBF7"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ==========  9. FAQ  ========== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">FAQ</span>
+      <span class="section-heading__ja">よくある質問</span>
+      <span class="section-heading__wave" aria-hidden="true"></span>
+    </header>
+    <div class="faq__list fade-in">
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">何歳から通えますか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">3歳から受け付けています。まだ集中力が続かないお子さまも、ゲームや歌を通じて楽しく参加できるレッスン内容です。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">英語が全くの初心者でも大丈夫ですか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">もちろんです！ 生徒さんの約80%が初心者からスタートしています。レベルに合わせたクラス分けを行いますのでご安心ください。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">家族で別々のプランを受けることはできますか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">はい。お子さまはキッズプラン、お母さまはマザーズプランというように、それぞれのプランをお選びいただけます。ファミリーパック割引も適用されます。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">振替レッスンはありますか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">前日までにご連絡いただければ、同月内で振替が可能です。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">駐車場はありますか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">専用駐車場はございませんが、近隣にコインパーキングがあります。駐輪スペースはご用意しております。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__q" aria-expanded="false">途中でプランを変更できますか？</button>
+        <div class="faq-item__a" role="region">
+          <p class="faq-item__a-inner">はい、月単位でプラン変更が可能です。お気軽にご相談ください。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========  10. ACCESS  ========== -->
+<section class="access" id="access">
+  <div class="container">
+    <header class="section-heading fade-in">
+      <span class="section-heading__en">Access</span>
+      <span class="section-heading__ja">アクセス</span>
+      <span class="section-heading__line" aria-hidden="true"></span>
+    </header>
+    <div class="access__inner fade-in">
+      <div class="access__info">
+        <div class="access__detail">
+          <div class="access__row">
+            <span class="access__row-label">教室名</span>
+            <span class="access__row-value">Aoki Family English</span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">住所</span>
+            <span class="access__row-value">〒156-0052<br>東京都世田谷区経堂2-5-8 AOKIビル 2F</span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">最寄駅</span>
+            <span class="access__row-value">小田急線 経堂駅 南口 徒歩4分</span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">電話</span>
+            <span class="access__row-value"><a href="tel:03-XXXX-XXXX" style="color:var(--color-primary);">03-XXXX-XXXX</a></span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">営業時間</span>
+            <span class="access__row-value">平日 10:00〜19:00 ／ 土曜 9:00〜17:00</span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">定休日</span>
+            <span class="access__row-value">日曜・祝日</span>
+          </div>
+          <div class="access__row">
+            <span class="access__row-label">駐輪場</span>
+            <span class="access__row-value">駐輪スペースあり</span>
+          </div>
+        </div>
+      </div>
+      <div class="access__map">
+        <!-- Google Maps placeholder — 実運用時はiframeに差し替え -->
+        <div class="placeholder" style="width:100%;height:100%;background:var(--color-border);">Google Maps<br>プレースホルダー</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave: Access → CTA -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 40C200 8 480 64 720 32S1200 56 1440 24V72H0Z" fill="#4CAF82"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ==========  11. CTA  ========== -->
+<section class="cta-section" id="cta">
+  <div class="container fade-in">
+    <p class="cta-section__en">Join Our Family!</p>
+    <h2 class="cta-section__title">まずは無料体験レッスンから。</h2>
+    <p class="cta-section__sub">お子さまも、お母さんも、お父さんも。<br>家族みんなでお気軽にどうぞ。</p>
+    <button class="btn btn--white" data-open-booking>無料体験レッスンに申し込む</button>
+    <a href="tel:03-XXXX-XXXX" class="cta-section__tel">
+      📞 03-XXXX-XXXX
+      <span class="cta-section__tel-small">平日 10:00〜19:00 ／ 土曜 9:00〜17:00</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner container">
+    <img src="assets/img/logo.svg" alt="Aoki Family English" class="footer__logo" width="160" height="36">
+    <div class="footer__info">
+      <p>〒156-0052 東京都世田谷区経堂2-5-8 AOKIビル 2F</p>
+      <p>03-XXXX-XXXX ／ 平日 10:00〜19:00 ／ 土曜 9:00〜17:00</p>
+    </div>
+    <div class="footer__sns">
+      <a href="javascript:void(0)" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="javascript:void(0)" aria-label="LINE">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 3.27 2.34 6.14 5.82 7.55-.08.72-.44 2.69-.5 3.12 0 0-.1.38.2.52.3.14.62 0 .62 0 .82-.56 4.76-3.26 5.48-3.82.78.1 1.56.13 2.38.13 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+      </a>
+    </div>
+    <p class="footer__copy">&copy; <span id="footerYear">2026</span> Aoki Family English. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ============================================
+     STICKY CTA
+     ============================================ -->
+<div class="sticky-cta" aria-hidden="true">
+  <button class="btn btn--primary" data-open-booking>🌿 無料体験</button>
+</div>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" aria-label="ページトップへ戻る">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+
+<!-- ============================================
+     MODALS
+     ============================================ -->
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-label="無料体験レッスン申し込み">
+  <div class="modal__overlay"></div>
+  <div class="modal__content">
+    <button class="modal__close" aria-label="閉じる">✕</button>
+    <h2 class="modal__title">無料体験レッスン お申し込み</h2>
+
+    <!-- Step 1: Form -->
+    <div id="bookingStep1">
+      <form id="bookingForm" class="booking-form" novalidate>
+        <!-- Honeypot -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="hpField">Leave blank</label>
+          <input type="text" id="hpField" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingName">お名前<span class="required">必須</span></label>
+          <input class="booking-form__input" type="text" id="bookingName" name="name" required placeholder="例: 青木 太郎">
+          <span class="booking-form__error">お名前を入力してください</span>
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingEmail">メールアドレス<span class="required">必須</span></label>
+          <input class="booking-form__input" type="email" id="bookingEmail" name="email" required placeholder="例: info@example.com">
+          <span class="booking-form__error">正しいメールアドレスを入力してください</span>
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingTel">電話番号<span style="font-size:11px;color:var(--color-text-muted);margin-left:6px;">任意</span></label>
+          <input class="booking-form__input" type="tel" id="bookingTel" name="phone" placeholder="例: 03-1234-5678">
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingCourse">希望コース</label>
+          <select class="booking-form__select" id="bookingCourse" name="course">
+            <option value="">選択してください</option>
+            <option value="キッズプラン">キッズプラン</option>
+            <option value="マザーズプラン">マザーズプラン</option>
+            <option value="ファザーズプラン">ファザーズプラン</option>
+            <option value="まだ決まっていない">まだ決まっていない</option>
+          </select>
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingDate">希望日時</label>
+          <input class="booking-form__input" type="text" id="bookingDate" name="datetime" placeholder="日時を選択">
+        </div>
+
+        <div class="booking-form__group">
+          <label class="booking-form__label" for="bookingMessage">メッセージ<span style="font-size:11px;color:var(--color-text-muted);margin-left:6px;">任意</span></label>
+          <textarea class="booking-form__textarea" id="bookingMessage" name="message" rows="4" placeholder="ご質問やご要望があればお書きください"></textarea>
+        </div>
+
+        <div class="booking-form__actions">
+          <button type="submit" class="btn btn--primary">確認画面へ</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 2: Confirm -->
+    <div id="bookingStep2" style="display:none;">
+      <p style="font-size:14px;color:var(--color-text-light);margin-bottom:20px;">以下の内容でお申し込みします。よろしいですか？</p>
+      <table class="confirm-table">
+        <tbody id="confirmTableBody"></tbody>
+      </table>
+      <div class="booking-form__actions">
+        <button class="btn btn--ghost btn--sm" id="confirmBack">修正する</button>
+        <button class="btn btn--primary" id="confirmSend">送信する</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Complete -->
+    <div id="bookingStep3" style="display:none;">
+      <div class="booking-complete">
+        <div class="booking-complete__icon">🎉</div>
+        <h3 class="booking-complete__title">お申し込みありがとうございます！</h3>
+        <p class="booking-complete__text">2営業日以内にご連絡いたします。<br>しばらくお待ちくださいませ。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Course Detail Modal -->
+<div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-label="コース詳細">
+  <div class="modal__overlay"></div>
+  <div class="modal__content">
+    <button class="modal__close" aria-label="閉じる">✕</button>
+    <div class="course-modal__body">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+<script src="assets/js/main.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48">
+  <!-- Leaf sprout — growth / family -->
+  <g transform="translate(2,2)">
+    <path d="M18 40 C18 40 8 30 10 18 C12 8 22 4 30 2 C26 10 22 18 20 28 C19 32 18 36 18 40Z" fill="#7DCBA4" opacity="0.6"/>
+    <path d="M18 40 C18 40 28 30 26 18 C24 8 18 4 10 2 C14 10 16 18 18 28 C18 32 18 36 18 40Z" fill="#4CAF82"/>
+    <circle cx="18" cy="42" r="2.5" fill="#3A8F6A"/>
+  </g>
+  <!-- Aoki Family -->
+  <text x="44" y="21" font-family="'M PLUS Rounded 1c', 'Rounded Mplus 1c', sans-serif" font-weight="800" font-size="17" fill="#2D4A3E" letter-spacing="0.3">Aoki Family</text>
+  <!-- English -->
+  <text x="44" y="39" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="15" fill="#4CAF82" letter-spacing="1.2">English</text>
+  <!-- Small ABC block accent -->
+  <g transform="translate(218,6)" opacity="0.35">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#FFD54F"/>
+    <text x="7" y="11" font-family="Fredoka, sans-serif" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">A</text>
+  </g>
+</svg>
