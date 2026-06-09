@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aoki-family-english.example.com/sitemap.xml
+Sitemap: https://sumiyakaa.github.io/aoki-family-english/sitemap.xml
