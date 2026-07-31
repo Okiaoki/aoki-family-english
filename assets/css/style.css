@@ -292,7 +292,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .l-sidecta__btn--ghost:hover { background: var(--sun-press); }
 
 /* ============================ HERO ============================ */
-.p-hero { position: relative; padding: 13rem 0 var(--sp-xl); overflow: clip; }
+.p-hero { position: relative; padding: 13rem 0 var(--sp-xxl); overflow: clip; }
 .p-hero__inner { position: relative; width: min(100% - var(--gutter) * 2, 1180px); margin-inline: auto; text-align: center; z-index: 2; }
 .p-hero__kicker {
   display: inline-flex; align-items: center; gap: 0.8rem;
@@ -308,10 +308,10 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-hero__pics { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .p-hero__pics .c-ellipse { position: absolute; pointer-events: auto; }
 .p-hero__pic1 { left: 1%; top: 10%; }
-.p-hero__pic2 { left: 7%; top: 62%; }
+.p-hero__pic2 { left: 7%; top: 55%; }
 .p-hero__pic3 { right: 2%; top: 6%; }
 .p-hero__pic4 { right: 6%; top: 56%; }
-.p-hero__pic5 { left: 43%; top: 82%; }
+.p-hero__pic5 { left: 5%; top: 79%; }
 .p-hero__pic6 { left: 7%; top: 41%; }
 .p-hero__pic7 { right: 7%; top: 27%; }
 .p-hero__pic8 { left: 26%; top: 1%; }
@@ -673,6 +673,25 @@ body.is-locked { overflow: hidden; }
 .p-notfound__d { margin-top: 1.6rem; color: var(--ink-soft); }
 .p-notfound .c-btn { margin-top: 3.2rem; }
 
+/* 〜899: 中央のボタン行と写真が干渉するため、FVの写真は横並びに切り替える */
+@media (max-width: 899px) {
+  .p-hero { padding-bottom: var(--sp-l); }
+  .p-hero__pics { position: static; margin-top: 3.2rem; display: flex; gap: 1.4rem; justify-content: center; padding-inline: var(--gutter); }
+  .p-hero__pics .c-ellipse { position: static; width: auto; flex: 1 1 0; aspect-ratio: 1 / 1.12; }
+  .p-hero__pics .c-ellipse:nth-child(n + 5) { display: none; }
+  .p-hero__stat { position: static; width: fit-content; margin: 2.8rem auto 0; justify-items: center; box-shadow: none; background: var(--warm); }
+  .p-hero__scroll { display: none; }
+}
+
+/* 1024〜1279: ボタン行が広がるぶん、左右の写真を画面外側へ逃がす */
+@media (max-width: 1279px) {
+  .p-hero__pic2 { left: -5%; }
+  .p-hero__pic4 { right: -7%; }
+  .p-hero__pic5 { left: 0%; }
+  .p-hero__pic6 { left: 2%; }
+  .p-hero__pic7 { right: 2%; }
+}
+
 /* ============================ TABLET ============================ */
 @media (max-width: 1023px) {
   .l-header__links, .l-header__cta { display: none; }
@@ -690,7 +709,7 @@ body.is-locked { overflow: hidden; }
   .p-events__item:nth-child(2), .p-events__item:nth-child(4) { margin-top: 0; }
   .c-dust { display: none; }
   .p-hero__pic1, .p-hero__pic2 { left: -4%; }
-  .p-hero__pic3, .p-hero__pic4 { right: -4%; }
+  .p-hero__pic3, .p-hero__pic4 { right: -8%; }
   .p-hero__pic6, .p-hero__pic7, .p-hero__pic8 { display: none; }
   .p-hero__stat { right: 4%; }
 }
