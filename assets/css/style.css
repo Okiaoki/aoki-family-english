@@ -37,6 +37,9 @@
   --danger: #c62828;
   --danger-tag: #d33f3f;
   --shadow-soft: 0 18px 40px rgba(0, 23, 24, 0.08);
+  --kids-tint: #fff6e0;  --kids-ink: #7a5200;
+  --mothers-tint: #ffeff1; --mothers-ink: #8f2b2b;
+  --fathers-tint: #eaf5fe;
 
   --kids: #ffc93c;
   --mothers: #ff7777;
@@ -53,11 +56,11 @@
   --gutter: clamp(2rem, 5vw, 4rem);
 
   /* 不均等リズム（アンカー実測 620/217/170/124/120/68 を踏襲） */
-  --sp-xxl: clamp(12rem, 18vw, 22rem);
-  --sp-xl: clamp(9rem, 13vw, 17rem);
-  --sp-l: clamp(7rem, 9vw, 12rem);
-  --sp-m: clamp(5rem, 6vw, 8rem);
-  --sp-s: clamp(3rem, 4vw, 4.8rem);
+  --sp-xxl: clamp(8rem, 11vw, 13rem);
+  --sp-xl: clamp(6.4rem, 8vw, 10rem);
+  --sp-l: clamp(5.2rem, 6vw, 7.6rem);
+  --sp-m: clamp(4rem, 4.6vw, 5.6rem);
+  --sp-s: clamp(2.6rem, 3vw, 3.6rem);
 
   --r-panel: 24px;
   --r-panel-lg: 48px;
@@ -181,6 +184,46 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .c-tag--mothers { background: var(--mothers); color: var(--ink); }
 .c-tag--fathers { background: var(--fathers); color: var(--ink); }
 
+/* ============================ DECORATION LAYER ============================ */
+/* 装飾レイヤーの基準（これが無いと absolute が別セクションへ飛ぶ） */
+.p-hero, .p-news, .p-about, .p-reason, .p-stats, .p-course, .p-schedule, .p-flow,
+.p-teacher, .p-events, .p-price, .p-voice, .p-gallery, .p-method, .p-sns,
+.p-faq, .p-access, .p-ways, .p-photoband, .p-phead, .p-notfound { position: relative; overflow: clip; }
+
+/* 手描きモチーフの散布（セクションごとに種類と密度を変える） */
+.c-decos, .c-dusts { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.c-deco {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s); margin: calc(var(--s) / -2);
+  opacity: var(--o, 0.55);
+  transform: translate3d(0, var(--par, 0px), 0) rotate(var(--rot, 0deg));
+}
+.c-deco svg { width: 100%; height: 100%; display: block; }
+.c-deco--leaf { color: var(--leaf); }
+.c-deco--sun { color: var(--sun); }
+.c-deco--coral { color: var(--coral); }
+.c-deco--blue { color: var(--blue); }
+.c-deco--mint { color: var(--mint); }
+.c-deco--ink-mute { color: var(--ink-mute); opacity: calc(var(--o, 0.55) * 0.5); }
+
+/* 小さな楕円写真の散布（もりのこ型の“小装飾画像”） */
+.c-dust {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); margin-top: calc(var(--h) / -2);
+  border-radius: 50%; overflow: hidden; opacity: 0.9;
+  transform: translate3d(0, var(--par, 0px), 0);
+  box-shadow: 0 10px 26px rgba(0, 23, 24, 0.07);
+}
+.c-dust img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* 中身は装飾より前面へ */
+.p-hero__inner, .p-hero__pics, .p-hero__stat,
+.p-about__inner, .p-reason .l-container, .p-course .l-container, .p-flow .l-container,
+.p-teacher .l-container, .p-price .l-container, .p-voice .l-container, .p-gallery .l-container,
+.p-method .l-container, .p-stats .l-container, .p-news .l-container, .p-schedule .l-container,
+.p-events .l-container, .p-faq .l-container, .p-access .l-container, .p-ways .l-container,
+.p-phead__inner, .p-crumb { position: relative; z-index: 2; }
+
 /* ============================ REVEAL / PARALLAX ============================ */
 [data-r] {
   --rv-x: 0px; --rv-y: 32px; --par: 0px;
@@ -249,7 +292,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .l-sidecta__btn--ghost:hover { background: var(--sun-press); }
 
 /* ============================ HERO ============================ */
-.p-hero { position: relative; padding: 15rem 0 var(--sp-xl); overflow: clip; }
+.p-hero { position: relative; padding: 13rem 0 var(--sp-xl); overflow: clip; }
 .p-hero__inner { position: relative; width: min(100% - var(--gutter) * 2, 1180px); margin-inline: auto; text-align: center; z-index: 2; }
 .p-hero__kicker {
   display: inline-flex; align-items: center; gap: 0.8rem;
@@ -268,9 +311,12 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-hero__pic2 { left: 7%; top: 62%; }
 .p-hero__pic3 { right: 2%; top: 6%; }
 .p-hero__pic4 { right: 6%; top: 56%; }
-.p-hero__pic5 { left: 46%; top: 88%; }
+.p-hero__pic5 { left: 43%; top: 82%; }
+.p-hero__pic6 { left: 7%; top: 41%; }
+.p-hero__pic7 { right: 7%; top: 27%; }
+.p-hero__pic8 { left: 26%; top: 1%; }
 .p-hero__stat {
-  position: absolute; right: 13%; top: 84%; z-index: 3;
+  position: absolute; right: 7%; top: 84%; z-index: 3;
   display: grid; gap: 0.2rem; padding: 1.6rem 2.4rem;
   background: #fff; border-radius: var(--r-panel); box-shadow: var(--shadow-soft);
 }
@@ -294,7 +340,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-band { padding: var(--sp-s) 0 0; }
 
 /* ============================ ABOUT ============================ */
-.p-about { position: relative; padding: var(--sp-l) 0 var(--sp-xl); }
+.p-about { position: relative; padding: var(--sp-m) 0 var(--sp-l); }
 .p-about__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 8rem); align-items: center; }
 .p-about__pics { position: relative; min-height: 46rem; }
 .p-about__pics .c-ellipse { position: absolute; }
@@ -324,7 +370,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-reason__item:nth-child(3)::before { background: var(--blue); }
 
 /* ============================ COURSE ============================ */
-.p-course { position: relative; padding: calc(var(--sp-l) + 3vw) 0 calc(var(--sp-l) + 3vw); background: var(--cool); margin-top: var(--sp-m); }
+.p-course { position: relative; padding: calc(var(--sp-l) + 3vw) 0 calc(var(--sp-l) + 3vw); background: var(--cool); margin-top: var(--sp-s); }
 .p-course__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
 .p-course__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3.6rem); }
 .p-course__item { display: grid; gap: 1.4rem; align-content: start; justify-items: start; }
@@ -337,7 +383,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-course__foot { margin-top: calc(var(--sp-m) + 4rem); text-align: center; }
 
 /* ============================ FLOW ============================ */
-.p-flow { padding: var(--sp-xl) 0 var(--sp-l); position: relative; }
+.p-flow { padding: var(--sp-l) 0; position: relative; }
 .p-flow__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem; position: relative; }
 .p-flow__list::before {
   content: ""; position: absolute; left: 10%; right: 10%; top: 3.2rem; height: 2px;
@@ -354,7 +400,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-flow__d { margin-top: 0.6rem; font-size: 1.4rem; line-height: 1.9; color: var(--ink-soft); }
 
 /* ============================ TEACHER ============================ */
-.p-teacher { padding: var(--sp-l) 0 var(--sp-xl); background: var(--warm); }
+.p-teacher { padding: var(--sp-l) 0 var(--sp-l); background: var(--warm); }
 .p-teacher__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 5rem); }
 .p-teacher__item { text-align: center; }
 .p-teacher__item:nth-child(2) { margin-top: -3.2rem; }
@@ -368,7 +414,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-teacher__tags span { font-size: 1.25rem; padding: 0.4rem 1.2rem; border-radius: var(--r-pill); background: #fff; color: var(--ink-soft); }
 
 /* ============================ PRICE ============================ */
-.p-price { padding: var(--sp-xl) 0 var(--sp-l); }
+.p-price { padding: var(--sp-l) 0; }
 .p-price__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3.2rem); }
 .p-price__item { padding: 3.2rem 2.8rem; border-radius: var(--r-panel-lg); background: #fff; box-shadow: inset 0 0 0 2px var(--line); display: grid; align-content: start; gap: 1.2rem; }
 .p-price__item--kids { box-shadow: inset 0 0 0 2px var(--kids); }
@@ -396,7 +442,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-price__note { margin-top: 2.4rem; text-align: center; font-size: 1.35rem; color: var(--ink-soft); }
 
 /* ============================ VOICE ============================ */
-.p-voice { padding: var(--sp-l) 0 var(--sp-xl); background: var(--warm); }
+.p-voice { padding: var(--sp-l) 0 var(--sp-l); background: var(--warm); }
 .p-voice__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3.2rem) clamp(2rem, 3vw, 3.2rem); align-items: start; }
 .p-voice__item { position: relative; padding: 3rem 2.8rem; background: #fff; border-radius: var(--r-panel) var(--r-panel) var(--r-panel) 6px; }
 .p-voice__item:nth-child(3n + 2) { margin-top: 3.2rem; border-radius: var(--r-panel) var(--r-panel) 6px var(--r-panel); }
@@ -412,7 +458,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-voice__who { margin-top: 1.8rem; font-size: 1.3rem; font-weight: 700; color: var(--ink-soft); }
 
 /* ============================ GALLERY ============================ */
-.p-gallery { padding: var(--sp-l) 0 var(--sp-xl); }
+.p-gallery { padding: var(--sp-l) 0; }
 .p-gallery__grid { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.6rem, 2.4vw, 3rem); align-items: center; }
 .p-gallery__grid .c-ellipse { width: 100%; }
 .p-gallery__grid .c-ellipse:nth-child(4n + 1) { aspect-ratio: 1.3 / 1; }
@@ -421,7 +467,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-gallery__grid .c-ellipse:nth-child(4n + 4) { aspect-ratio: 1.15 / 1; margin-top: -2.4rem; }
 
 /* ============================ METHOD ============================ */
-.p-method { padding: var(--sp-xl) 0 var(--sp-l); }
+.p-method { padding: var(--sp-l) 0; }
 .p-method__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 7rem); align-items: center; }
 .p-method__item + .p-method__item { margin-top: var(--sp-l); }
 .p-method__item:nth-child(even) .p-method__pic { order: 2; }
@@ -439,7 +485,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-stats__label { margin-top: 0.8rem; font-size: 1.35rem; color: var(--ink-soft); }
 
 /* ============================ FAQ ============================ */
-.p-faq { padding: var(--sp-l) 0 var(--sp-xl); }
+.p-faq { padding: var(--sp-l) 0; }
 .p-faq__list { margin-top: var(--sp-m); display: grid; gap: 1.2rem; max-width: 88rem; }
 .p-faq__item { background: #fff; border-radius: var(--r-panel); box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; }
 .p-faq__q { width: 100%; display: flex; align-items: center; gap: 1.6rem; text-align: left; padding: 2.2rem 2.4rem; font-size: 1.6rem; font-weight: 700; line-height: 1.7; }
@@ -456,7 +502,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-faq__a p { padding: 0 2.4rem 2.4rem 5.6rem; font-size: 1.5rem; line-height: 2; color: var(--ink-soft); }
 
 /* ============================ ACCESS ============================ */
-.p-access { padding: var(--sp-l) 0 var(--sp-xl); background: var(--warm); }
+.p-access { padding: var(--sp-l) 0; background: var(--warm); }
 .p-access__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 7rem); align-items: center; }
 .p-access__table { margin-top: 2.8rem; width: 100%; border-collapse: collapse; font-size: 1.5rem; }
 .p-access__table th, .p-access__table td { padding: 1.4rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -473,7 +519,7 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-ways__tel { font-family: var(--f-en); font-size: 3.2rem; font-weight: 600; }
 
 /* ============================ PAGE HEAD ============================ */
-.p-phead { position: relative; padding: 14rem 0 var(--sp-m); overflow: clip; background: var(--warm); }
+.p-phead { position: relative; padding: 13rem 0 var(--sp-m); overflow: clip; background: var(--warm); }
 .p-phead__inner { position: relative; z-index: 2; width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; }
 .p-phead__en { font-family: var(--f-en); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--leaf-deep); }
 .p-phead__ja { margin-top: 0.8rem; font-size: clamp(3.2rem, 5.6vw, 5.6rem); font-weight: 700; line-height: 1.45; letter-spacing: 0.02em; }
@@ -495,6 +541,69 @@ h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
 .p-cta__lead { position: relative; z-index: 2; margin-top: 1.6rem; font-size: 1.6rem; line-height: 2; color: var(--ink-soft); }
 .p-cta__actions { position: relative; z-index: 2; margin-top: 3.2rem; display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center; }
 .p-cta__note { position: relative; z-index: 2; margin-top: 1.6rem; font-size: 1.3rem; color: var(--ink-soft); }
+
+/* ============================ NEWS（斜め帯・お知らせ） ============================ */
+.p-news { position: relative; padding: var(--sp-m) 0; background: var(--leaf-tint); overflow: clip; }
+.p-news__inner { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.p-news__list { display: grid; gap: 0.8rem; }
+.p-news__item {
+  display: grid; grid-template-columns: 10rem 12rem minmax(0, 1fr); gap: 1.6rem; align-items: center;
+  padding: 1.6rem 2rem; background: #fff; border-radius: var(--r-panel);
+  transition: transform 0.3s var(--e-inout), box-shadow 0.3s var(--e-inout);
+}
+.p-news__item:hover { transform: translateX(6px); box-shadow: var(--shadow-soft); }
+.p-news__date { font-family: var(--f-en); font-size: 1.35rem; font-weight: 600; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+.p-news__cat { font-size: 1.2rem; font-weight: 700; text-align: center; padding: 0.4rem 1rem; border-radius: var(--r-pill); background: var(--leaf-tint); color: var(--leaf-deep); }
+.p-news__cat--event { background: var(--blob-sun); color: var(--kids-ink); }
+.p-news__cat--class { background: var(--blob-coral); color: var(--mothers-ink); }
+.p-news__t { font-size: 1.5rem; font-weight: 500; }
+
+/* ============================ SCHEDULE（週間クラス表） ============================ */
+.p-schedule { position: relative; padding: var(--sp-l) 0; overflow: clip; }
+.p-schedule__wrap { margin-top: var(--sp-m); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.p-schedule__table { width: 100%; min-width: 68rem; border-collapse: separate; border-spacing: 0.6rem; }
+.p-schedule__table th, .p-schedule__table td { padding: 1.4rem 1rem; text-align: center; font-size: 1.4rem; border-radius: 14px; }
+.p-schedule__table thead th { background: var(--ink); color: #fff; font-weight: 700; letter-spacing: 0.08em; }
+.p-schedule__table tbody th { background: var(--warm); font-weight: 700; white-space: nowrap; font-family: var(--f-en); font-variant-numeric: tabular-nums; }
+.p-schedule__table td { background: #fff; box-shadow: inset 0 0 0 2px var(--line); color: var(--ink-soft); }
+.p-schedule__table td.is-kids { background: var(--kids-tint); box-shadow: inset 0 0 0 2px var(--kids); color: var(--ink); font-weight: 700; }
+.p-schedule__table td.is-mothers { background: var(--mothers-tint); box-shadow: inset 0 0 0 2px var(--mothers); color: var(--ink); font-weight: 700; }
+.p-schedule__table td.is-fathers { background: var(--fathers-tint); box-shadow: inset 0 0 0 2px var(--fathers); color: var(--ink); font-weight: 700; }
+.p-schedule__note { margin-top: 1.6rem; font-size: 1.3rem; color: var(--ink-soft); }
+.p-schedule__legend { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.6rem; }
+.p-schedule__legend span { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; }
+.p-schedule__legend i { width: 1.4rem; height: 1.4rem; border-radius: 5px; display: block; }
+
+/* ============================ EVENTS（年間イベント） ============================ */
+.p-events { position: relative; padding: var(--sp-l) 0; background: var(--warm); overflow: clip; }
+.p-events__list { margin-top: var(--sp-m); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.6rem, 2.4vw, 2.8rem); }
+.p-events__item { display: grid; gap: 1.2rem; align-content: start; }
+.p-events__item:nth-child(2) { margin-top: 3.2rem; }
+.p-events__item:nth-child(4) { margin-top: 2rem; }
+.p-events__item .c-ellipse { width: 100%; aspect-ratio: 1 / 1.05; }
+.p-events__season { font-family: var(--f-en); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.16em; color: var(--leaf-deep); }
+.p-events__t { font-size: 1.8rem; font-weight: 700; }
+.p-events__d { font-size: 1.4rem; line-height: 1.9; color: var(--ink-soft); }
+
+/* ============================ PHOTO BAND（写真の横流れ・2段） ============================ */
+.p-photoband { padding: var(--sp-m) 0; overflow: clip; }
+.p-photoband__row { display: flex; width: max-content; gap: 1.6rem; }
+.p-photoband__row + .p-photoband__row { margin-top: 1.6rem; }
+.p-photoband__row--a { animation: band-l 46s linear infinite; }
+.p-photoband__row--b { animation: band-r 52s linear infinite; }
+.p-photoband__row .c-ellipse { width: 22rem; aspect-ratio: 1.32 / 1; flex: none; }
+.p-photoband__row .c-ellipse:nth-child(even) { aspect-ratio: 1 / 1.06; width: 17rem; align-self: flex-end; }
+@keyframes band-l { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes band-r { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* ============================ INSTAGRAM 風グリッド ============================ */
+.p-sns { position: relative; padding: var(--sp-l) 0; overflow: clip; }
+.p-sns__inner { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.8rem); align-items: center; }
+.p-sns__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.p-sns__cell { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; }
+.p-sns__cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--e-out); }
+.p-sns__cell:hover img { transform: scale(1.07); }
+.p-sns__handle { font-family: var(--f-en); font-size: 1.6rem; font-weight: 600; color: var(--ink-soft); }
 
 /* ============================ FOOTER ============================ */
 .l-footer { padding: var(--sp-m) 0 3.2rem; background: var(--ink); color: #fff; }
@@ -576,8 +685,13 @@ body.is-locked { overflow: hidden; }
   .p-course__item:nth-child(even), .p-teacher__item:nth-child(2), .p-teacher__item:nth-child(3) { margin-top: 0; }
   .p-gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .p-stats__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 2rem; }
+  .p-news__inner, .p-sns__inner { grid-template-columns: minmax(0, 1fr); }
+  .p-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-events__item:nth-child(2), .p-events__item:nth-child(4) { margin-top: 0; }
+  .c-dust { display: none; }
   .p-hero__pic1, .p-hero__pic2 { left: -4%; }
   .p-hero__pic3, .p-hero__pic4 { right: -4%; }
+  .p-hero__pic6, .p-hero__pic7, .p-hero__pic8 { display: none; }
   .p-hero__stat { right: 4%; }
 }
 
@@ -623,6 +737,13 @@ body.is-locked { overflow: hidden; }
   .p-access__table th { width: 7em; }
   .l-footer__inner { grid-template-columns: 1fr; gap: 3.2rem; }
   .p-phead { padding: 10.4rem 0 var(--sp-s); }
+  .p-news__item { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .p-news__cat { justify-self: start; }
+  .p-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+  .p-sns__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-photoband__row .c-ellipse { width: 15rem; }
+  .p-photoband__row .c-ellipse:nth-child(even) { width: 12rem; }
+  .c-deco { opacity: calc(var(--o, 0.55) * 0.85); }
   .c-marquee__item { font-size: clamp(4.4rem, 15vw, 7rem); padding-right: 3.2rem; }
 }
 

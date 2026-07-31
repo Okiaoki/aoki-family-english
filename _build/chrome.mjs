@@ -1,5 +1,7 @@
 // 共通chrome（head / header / drawer / side-cta / footer / modal / CTA帯）
 // デザイン憲法: _notes/design-constitution.md
+import { spriteSheet, decoField, photoDust, PHOTOS } from './deco.mjs';
+export { decoField, photoDust, PHOTOS };
 
 export const SITE = {
   name: 'Aoki Family English',
@@ -244,6 +246,7 @@ export const renderPage = (p) => `<!DOCTYPE html>
 ${head(p)}
 </head>
 <body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
+${spriteSheet()}
 ${header(p.nav)}
 <main id="main">
 ${p.body}

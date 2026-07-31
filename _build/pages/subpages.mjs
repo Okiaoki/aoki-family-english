@@ -1,5 +1,8 @@
-import { SITE, ICON, blobs, ellipse, marquee, ctaBand, pageHead, crumbLd } from '../chrome.mjs';
-import { flowSection, priceSection, TEACHERS, VOICES, voiceCard } from './index.mjs';
+import { SITE, ICON, blobs, ellipse, marquee, ctaBand, pageHead, crumbLd, decoField, photoDust } from '../chrome.mjs';
+import {
+  flowSection, priceSection, statsSection, eventsSection, photoBand, snsSection, faqBlock,
+  TEACHERS, VOICES, voiceCard,
+} from './index.mjs';
 
 const BLOB_A = [
   { c: 'sun', x: '72%', y: '18%', s: '170', d: 0.12 },
@@ -11,25 +14,6 @@ const BLOB_B = [
   { c: 'coral', x: '90%', y: '70%', s: '130', d: 0.14 },
   { c: 'sun', x: '58%', y: '2%', s: '160', d: 0.09 },
 ];
-
-const faqBlock = (heading, items) => `<section class="p-faq">
-  <div class="l-container">
-    <div class="c-shead c-shead--stack" data-r data-dir="left">
-      <p class="c-shead__en">FAQ</p>
-      <h2 class="c-shead__ja">${heading}</h2>
-    </div>
-    <div class="p-faq__list">
-      ${items
-        .map(
-          (f) => `<div class="p-faq__item" data-r>
-        <button class="p-faq__q" type="button">${f.q}</button>
-        <div class="p-faq__a"><div><p>${f.a}</p></div></div>
-      </div>`
-        )
-        .join('\n      ')}
-    </div>
-  </div>
-</section>`;
 
 const faqLd = (items) => ({
   '@context': 'https://schema.org',
@@ -66,12 +50,30 @@ const METHODS = [
   },
 ];
 
-const STATS = [
-  { num: '300', unit: '+', label: '累計受講家族数' },
-  { num: '3', unit: '歳〜', label: '対象年齢（上限なし）' },
-  { num: '4', unit: '〜6名', label: '少人数クラス' },
-  { num: '98', unit: '%', label: '体験後の入会満足度' },
+const REASON_CARDS = [
+  { ico: ICON.family, no: 'Reason 01', t: '家族で通える', d: 'キッズ・ママ・パパ、それぞれに合ったプランをご用意。同じ教室で家族みんなが英語を楽しめます。' },
+  { ico: ICON.note, no: 'Reason 02', t: '&ldquo;楽しい&rdquo;が続く', d: '歌・ゲーム・ロールプレイ中心のレッスンだから、子どもも大人も夢中に。「また行きたい」が自然に生まれます。' },
+  { ico: ICON.leaf, no: 'Reason 03', t: '少人数で安心', d: '最大4〜6名の少人数制。一人ひとりのペースに寄り添い、初心者でも安心して話せる環境です。' },
 ];
+
+const reasonBlock = (seed, bg = 'var(--paper)', cardBg = 'var(--warm)') => `<section class="p-reason" style="background:${bg}">
+  ${decoField(seed, ['star', 'clover', 'apple', 'ring', 'dots', 'crayon'], 16, { min: 26, max: 64, opacity: 0.48 })}
+  <div class="l-container">
+    <div class="p-reason__head c-shead c-shead--stack" data-r data-dir="left">
+      <p class="c-shead__en">Why Us</p>
+      <h2 class="c-shead__ja">選ばれる3つの理由</h2>
+    </div>
+    <div class="p-reason__list" data-stagger>
+      ${REASON_CARDS.map(
+        (r, i) => `<article class="p-reason__item" data-r data-dir="${i === 1 ? 'up' : i === 0 ? 'dl' : 'dr'}" style="background:${cardBg}">
+        <p class="p-reason__no">${r.no}</p>
+        <div class="p-reason__row"><span class="p-reason__ico">${r.ico}</span><h3 class="p-reason__t">${r.t}</h3></div>
+        <p class="p-reason__d">${r.d}</p>
+      </article>`
+      ).join('\n      ')}
+    </div>
+  </div>
+</section>`;
 
 const about = {
   file: 'about.html',
@@ -88,6 +90,8 @@ const about = {
       blobSet: BLOB_A,
     }),
     `<section class="p-about" style="padding-top:var(--sp-m)">
+      ${decoField(20101, ['clover', 'heart', 'flower', 'butterfly', 'dots', 'arc'], 18, { min: 26, max: 64, opacity: 0.5 })}
+      ${photoDust(20102, ['gallery-01.webp', 'gallery-04.webp', 'gallery-06.webp', 'method-songs.webp'], 6, { min: 66, max: 114 })}
       <div class="l-container p-about__inner">
         <div class="p-about__pics">
           ${ellipse('concept.webp', '家族でカードゲームをしながら英語を学ぶ様子', { w: 380, h: 262, cls: 'p-about__pic1', depth: 0.06, dir: 'left' })}
@@ -107,6 +111,7 @@ const about = {
     </section>`,
     `<div class="p-band">${marquee('Listen &amp; Sing ✳ Play &amp; Use ✳ Talk in Real Life ✳ ', { repeat: 4 })}</div>`,
     `<section class="p-method">
+      ${decoField(20201, ['note', 'book', 'pencil', 'star', 'dots', 'globe'], 16, { min: 26, max: 64, opacity: 0.45 })}
       <div class="l-container">
         <div class="c-shead c-shead--stack" data-r data-dir="left">
           <p class="c-shead__en">Method</p>
@@ -126,40 +131,10 @@ const about = {
         </div>
       </div>
     </section>`,
-    `<section class="p-stats">
-      <div class="l-container">
-        <div class="p-stats__list" data-stagger>
-          ${STATS.map(
-            (s) => `<div class="p-stats__item" data-r>
-            <p class="p-stats__num">${s.num}<small>${s.unit}</small></p>
-            <p class="p-stats__label">${s.label}</p>
-          </div>`
-          ).join('\n          ')}
-        </div>
-      </div>
-    </section>`,
-    `<section class="p-reason" style="background:var(--paper)">
-      <div class="l-container">
-        <div class="p-reason__head c-shead c-shead--stack" data-r data-dir="left">
-          <p class="c-shead__en">Why Us</p>
-          <h2 class="c-shead__ja">選ばれる3つの理由</h2>
-        </div>
-        <div class="p-reason__list" data-stagger>
-          <article class="p-reason__item" data-r data-dir="dl" style="background:var(--warm)">
-            <p class="p-reason__no">Reason 01</p><div class="p-reason__row"><span class="p-reason__ico">${ICON.family}</span><h3 class="p-reason__t">家族で通える</h3></div>
-            <p class="p-reason__d">キッズ・ママ・パパ、それぞれに合ったプランをご用意。同じ教室で家族みんなが英語を楽しめます。</p>
-          </article>
-          <article class="p-reason__item" data-r data-dir="up" style="background:var(--warm)">
-            <p class="p-reason__no">Reason 02</p><div class="p-reason__row"><span class="p-reason__ico">${ICON.note}</span><h3 class="p-reason__t">&ldquo;楽しい&rdquo;が続く</h3></div>
-            <p class="p-reason__d">歌・ゲーム・ロールプレイ中心のレッスンだから、子どもも大人も夢中に。「また行きたい」が自然に生まれます。</p>
-          </article>
-          <article class="p-reason__item" data-r data-dir="dr" style="background:var(--warm)">
-            <p class="p-reason__no">Reason 03</p><div class="p-reason__row"><span class="p-reason__ico">${ICON.leaf}</span><h3 class="p-reason__t">少人数で安心</h3></div>
-            <p class="p-reason__d">最大4〜6名の少人数制。一人ひとりのペースに寄り添い、初心者でも安心して話せる環境です。</p>
-          </article>
-        </div>
-      </div>
-    </section>`,
+    statsSection(20301),
+    reasonBlock(20401),
+    photoBand(),
+    eventsSection(20501),
     ctaBand({ en: 'Join Our Family!', ja: 'まずは無料体験レッスンから。', lead: '教室の雰囲気を、ぜひ体験しに来てください。' }),
   ].join('\n'),
 };
@@ -187,10 +162,17 @@ const COURSE_DETAIL = [
 ];
 
 const LESSON_FLOW = [
-  { ico: ICON.hand, t: 'ウォームアップ', d: '英語の歌や挨拶で気持ちを英語モードに' },
-  { ico: ICON.book, t: '今日のテーマ', d: 'フレーズや単語をゲームで楽しくインプット' },
-  { ico: ICON.talk, t: 'アクティビティ', d: 'ロールプレイやペアワークで実際に使う' },
-  { ico: ICON.star, t: 'ふりかえり', d: '今日のがんばりをほめて、お家での宿題も' },
+  { t: 'ウォームアップ', d: '英語の歌や挨拶で気持ちを英語モードに' },
+  { t: '今日のテーマ', d: 'フレーズや単語をゲームで楽しくインプット' },
+  { t: 'アクティビティ', d: 'ロールプレイやペアワークで実際に使う' },
+  { t: 'ふりかえり', d: '今日のがんばりをほめて、お家での宿題も' },
+];
+
+const MATERIALS = [
+  { ico: ICON.book, t: 'オリジナルテキスト', d: '年齢とレベルに合わせた教材を毎月お渡しします（教材費は月謝に込み）。' },
+  { ico: ICON.note, t: 'ソングブック＆音源', d: 'レッスンで歌う曲はご家庭でも聴けるよう、音源リンクをお渡しします。' },
+  { ico: ICON.crayon || ICON.palette, t: 'アクティビティカード', d: 'フォニックスカード・絵カードは教室に常備。持ち物は筆記用具だけでOK。' },
+  { ico: ICON.hands, t: 'おうち英語のヒント', d: '毎月「今月のおうちフレーズ」を配布。家族の会話に自然に取り入れられます。' },
 ];
 
 const course = {
@@ -208,6 +190,8 @@ const course = {
       blobSet: BLOB_B,
     }),
     `<section class="p-method" style="padding-top:var(--sp-m)">
+      ${decoField(21101, ['block', 'abc', 'pencil', 'book', 'globe', 'dots', 'star'], 18, { min: 26, max: 66, opacity: 0.45 })}
+      ${photoDust(21102, ['gallery-02.webp', 'gallery-05.webp', 'method-songs.webp'], 5, { min: 64, max: 106 })}
       <div class="l-container">
         ${COURSE_DETAIL.map(
           (c, i) => `<div class="p-method__item" id="${c.key}">
@@ -225,7 +209,8 @@ const course = {
         ).join('\n        ')}
       </div>
     </section>`,
-    `<section class="p-flow" style="background:var(--warm);margin-top:var(--sp-l)">
+    `<section class="p-flow" style="background:var(--warm)">
+      ${decoField(21201, ['clock', 'arc', 'plane', 'dots', 'note'], 14, { min: 26, max: 62, opacity: 0.45 })}
       <div class="l-container">
         <div class="c-shead c-shead--stack" data-r data-dir="left">
           <p class="c-shead__en">Lesson</p>
@@ -242,6 +227,25 @@ const course = {
         </div>
       </div>
     </section>`,
+    `<section class="p-reason">
+      ${decoField(21301, ['book', 'crayon', 'apple', 'dots', 'ring'], 15, { min: 26, max: 62, opacity: 0.45 })}
+      <div class="l-container">
+        <div class="p-reason__head c-shead c-shead--stack" data-r data-dir="left">
+          <p class="c-shead__en">Materials</p>
+          <h2 class="c-shead__ja">教材と、持ちもの。</h2>
+        </div>
+        <div class="p-reason__list" data-stagger style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          ${MATERIALS.map(
+            (m, i) => `<article class="p-reason__item" data-r data-dir="${i % 2 ? 'dr' : 'dl'}">
+            <div class="p-reason__row"><span class="p-reason__ico">${m.ico}</span><h3 class="p-reason__t">${m.t}</h3></div>
+            <p class="p-reason__d">${m.d}</p>
+          </article>`
+          ).join('\n          ')}
+        </div>
+      </div>
+    </section>`,
+    photoBand(),
+    eventsSection(21401),
     ctaBand({ en: 'Try a Free Lesson!', ja: '気になるコースを、無料で体験。', lead: 'どのコースが合うか迷ったら、まずは体験で相談してください。' }),
   ].join('\n'),
 };
@@ -268,6 +272,8 @@ const teacher = {
       blobSet: BLOB_A,
     }),
     `<section class="p-method" style="padding-top:var(--sp-m)">
+      ${decoField(22101, ['bubble', 'star', 'heart', 'clover', 'dots', 'flower'], 18, { min: 26, max: 64, opacity: 0.48 })}
+      ${photoDust(22102, ['gallery-03.webp', 'gallery-06.webp', 'method-roleplay.webp'], 5, { min: 64, max: 106 })}
       <div class="l-container">
         ${TEACHERS.map(
           (t, i) => `<div class="p-method__item">
@@ -283,7 +289,8 @@ const teacher = {
         ).join('\n        ')}
       </div>
     </section>`,
-    `<section class="p-reason" style="margin-top:var(--sp-l)">
+    `<section class="p-reason">
+      ${decoField(22201, ['smile', 'heart', 'star', 'dots', 'clover'].filter((k) => k !== 'smile'), 15, { min: 26, max: 62, opacity: 0.45 })}
       <div class="l-container">
         <div class="p-reason__head c-shead c-shead--stack" data-r data-dir="left">
           <p class="c-shead__en">Our Promise</p>
@@ -291,7 +298,7 @@ const teacher = {
         </div>
         <div class="p-reason__list" data-stagger>
           ${PROMISES.map(
-            (p, i) => `<article class="p-reason__item" data-r data-dir="${i === 1 ? 'up' : i === 0 ? 'dl' : 'dr'}">
+            (p, i) => `<article class="p-reason__item" data-r data-dir="${i === 1 ? 'up' : i === 0 ? 'dl' : 'dr'}" style="background:var(--warm)">
             <div class="p-reason__row"><span class="p-reason__ico">${p.ico}</span><h3 class="p-reason__t">${p.t}</h3></div>
             <p class="p-reason__d">${p.d}</p>
           </article>`
@@ -299,6 +306,20 @@ const teacher = {
         </div>
       </div>
     </section>`,
+    statsSection(22301),
+    `<section class="p-voice">
+      ${decoField(22401, ['heart', 'bubble', 'star', 'flower', 'dots'], 14, { min: 26, max: 60, opacity: 0.48 })}
+      <div class="l-container">
+        <div class="c-shead c-shead--stack" data-r data-dir="left">
+          <p class="c-shead__en">Voice</p>
+          <h2 class="c-shead__ja">先生についての、ご家族の声</h2>
+        </div>
+        <div class="p-voice__list">
+          ${[VOICES[0], VOICES[3], VOICES[4]].map(voiceCard).join('\n          ')}
+        </div>
+      </div>
+    </section>`,
+    photoBand(),
     ctaBand({ en: 'Meet Us!', ja: '先生に会いに来てください。', lead: '無料体験レッスンで、講師の雰囲気を感じてみてください。' }),
   ].join('\n'),
 };
@@ -309,6 +330,14 @@ const PRICE_FAQ = [
   { q: '途中でプランを変更できますか？', a: 'はい、月単位でプラン変更が可能です。お気軽にご相談ください。' },
   { q: '振替レッスンはありますか？', a: '前日までにご連絡いただければ、同月内で振替が可能です。' },
   { q: '支払い方法を教えてください。', a: '月謝は毎月の口座振替、またはクレジットカードでのお支払いに対応しています。入会時に詳しくご案内します。' },
+  { q: '入会金や教材費のほかに費用はかかりますか？', a: 'かかりません。季節のイベント参加費も月謝に含まれています（キッズプラン）。' },
+];
+
+const INCLUDED = [
+  { ico: ICON.book, t: '教材費', d: 'テキスト・カード・音源リンクまで月謝に込み。' },
+  { ico: ICON.star, t: 'イベント参加費', d: 'ハロウィン・クリスマス等の季節行事も追加費用なし（キッズ）。' },
+  { ico: ICON.cup, t: 'ティータイム', d: 'マザーズプランはレッスン後のティータイム付き。' },
+  { ico: ICON.clock, t: '振替レッスン', d: '前日までのご連絡で同月内に振替できます。' },
 ];
 
 const price = {
@@ -325,9 +354,28 @@ const price = {
       crumb: '料金プラン',
       blobSet: BLOB_B,
     }),
-    priceSection({ withHead: false }),
-    flowSection('ご入会までの流れ'),
-    faqBlock('料金・プランのよくある質問', PRICE_FAQ),
+    priceSection({ withHead: false, seed: 23101 }),
+    `<section class="p-reason" style="background:var(--cool)">
+      ${decoField(23201, ['ring', 'dots', 'clover', 'apple', 'star'], 15, { min: 26, max: 62, opacity: 0.45 })}
+      <div class="l-container">
+        <div class="p-reason__head c-shead c-shead--stack" data-r data-dir="left">
+          <p class="c-shead__en">Included</p>
+          <h2 class="c-shead__ja">月謝にふくまれるもの</h2>
+        </div>
+        <div class="p-reason__list" data-stagger style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          ${INCLUDED.map(
+            (m, i) => `<article class="p-reason__item" data-r data-dir="${i % 2 ? 'dr' : 'dl'}" style="background:#fff">
+            <div class="p-reason__row"><span class="p-reason__ico">${m.ico}</span><h3 class="p-reason__t">${m.t}</h3></div>
+            <p class="p-reason__d">${m.d}</p>
+          </article>`
+          ).join('\n          ')}
+        </div>
+      </div>
+    </section>`,
+    flowSection('ご入会までの流れ', 23301),
+    statsSection(23401),
+    faqBlock('料金・プランのよくある質問', PRICE_FAQ, 23501),
+    photoBand(),
     ctaBand({ en: 'Start Today!', ja: 'まずは無料体験から、気軽に。', lead: '料金の相談だけでも大歓迎です。' }),
   ].join('\n'),
 };
@@ -342,6 +390,10 @@ const GALLERY = [
   ['gallery-06.webp', '親子レッスン'],
   ['event-halloween.webp', 'ハロウィンイベント'],
   ['room-wide.webp', '教室の全景'],
+  ['method-songs.webp', '歌のレッスン'],
+  ['method-roleplay.webp', 'ロールプレイ'],
+  ['lesson-kids-detail.webp', 'キッズクラス'],
+  ['entrance.webp', 'エントランス'],
 ];
 
 const voice = {
@@ -359,6 +411,7 @@ const voice = {
       blobSet: BLOB_A,
     }),
     `<section class="p-voice" style="background:var(--paper);padding-top:var(--sp-m)">
+      ${decoField(24101, ['heart', 'bubble', 'star', 'flower', 'dots', 'clover'], 20, { min: 26, max: 64, opacity: 0.48 })}
       <div class="l-container">
         <div class="p-voice__list">
           ${VOICES.map(voiceCard).join('\n          ')}
@@ -367,6 +420,7 @@ const voice = {
     </section>`,
     `<div class="p-band">${marquee('Voices from our families ✳ ', { repeat: 4 })}</div>`,
     `<section class="p-gallery">
+      ${decoField(24201, ['star', 'dots', 'ring', 'butterfly', 'flower'], 16, { min: 26, max: 62, opacity: 0.45 })}
       <div class="l-container">
         <div class="c-shead c-shead--stack" data-r data-dir="left">
           <p class="c-shead__en">Gallery</p>
@@ -377,6 +431,9 @@ const voice = {
         </div>
       </div>
     </section>`,
+    eventsSection(24301),
+    statsSection(24401),
+    snsSection(24501),
     ctaBand({ en: 'Come and See!', ja: 'この雰囲気を、体験で。', lead: '写真で気になったら、ぜひ実際に遊びに来てください。' }),
   ].join('\n'),
 };
@@ -399,6 +456,13 @@ const ACCESS = [
   ['営業時間', SITE.hours],
   ['定休日', '日曜・祝日'],
   ['駐輪場', '駐輪スペースあり'],
+];
+
+const ROUTE = [
+  { t: '経堂駅 南口を出る', d: '小田急線 経堂駅の南口改札を出て、右手（東）へ。' },
+  { t: '商店街をまっすぐ', d: 'すずらん通りを2ブロック直進。パン屋さんの角が目印です。' },
+  { t: '角を左折', d: '花屋さんの先の交差点を左折して30mほど。' },
+  { t: 'AOKIビル 2F', d: '1階が本屋さんのビルです。階段を上がってすぐ。' },
 ];
 
 const contactForm = `<section class="p-inlineform">
@@ -473,6 +537,7 @@ const contact = {
       blobSet: BLOB_B,
     }),
     `<section class="p-ways">
+      ${decoField(25101, ['bubble', 'plane', 'dots', 'star', 'heart'], 14, { min: 26, max: 62, opacity: 0.45 })}
       <div class="l-container p-ways__list">
         <article class="p-ways__item" data-r data-dir="left">
           <span class="c-ico-wrap">${ICON.mail}</span>
@@ -489,8 +554,9 @@ const contact = {
       </div>
     </section>`,
     contactForm,
-    faqBlock('よくある質問', CONTACT_FAQ),
+    faqBlock('よくある質問', CONTACT_FAQ, 25201),
     `<section class="p-access">
+      ${decoField(25301, ['arc', 'dots', 'cloud', 'wave', 'plane'], 14, { min: 26, max: 60, opacity: 0.42 })}
       <div class="l-container p-access__inner">
         <div>
           <div class="c-shead c-shead--stack" data-r data-dir="left">
@@ -508,7 +574,26 @@ const contact = {
         </div>
       </div>
     </section>`,
-    ctaBand({ en: 'Join Our Family!', ja: 'まずは無料体験レッスンから。', lead: 'お子さまも、お母さんも、お父さんも。<br>家族みんなでお気軽にどうぞ。' }),
+    `<section class="p-flow">
+      ${decoField(25401, ['arc', 'plane', 'dots', 'star'], 12, { min: 24, max: 58, opacity: 0.42 })}
+      <div class="l-container">
+        <div class="c-shead c-shead--stack" data-r data-dir="left">
+          <p class="c-shead__en">Route</p>
+          <h2 class="c-shead__ja">駅からの道のり</h2>
+        </div>
+        <div class="p-flow__list" data-stagger>
+          ${ROUTE.map(
+            (s, i) => `<div class="p-flow__item" data-r>
+            <p class="p-flow__no">0${i + 1}</p>
+            <h3 class="p-flow__t">${s.t}</h3>
+            <p class="p-flow__d">${s.d}</p>
+          </div>`
+          ).join('\n          ')}
+        </div>
+      </div>
+    </section>`,
+    photoBand(),
+    ctaBand({ en: 'Join Our Family!', ja: 'まずは無料体験レッスンから。', lead: 'お子さまも、お母さんも、お父さんも。<br>家族みんでお気軽にどうぞ。'.replace('家族みんで', '家族みんなで') }),
   ].join('\n'),
 };
 
@@ -520,6 +605,7 @@ const notfound = {
   desc: 'お探しのページは見つかりませんでした。Aoki Family English のトップページからお探しください。',
   body: `<section class="p-notfound">
   ${blobs(BLOB_A)}
+  ${decoField(26101, ['star', 'balloon', 'cloud', 'dots', 'rainbow'], 14, { min: 26, max: 66, opacity: 0.5 })}
   <div class="l-container">
     <p class="p-notfound__code">404</p>
     <h1 class="p-notfound__t">ページが見つかりませんでした</h1>
