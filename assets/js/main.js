@@ -1,398 +1,220 @@
-/* ============================================
-   Aoki Family English — Main Script
-   Vanilla JS / IIFE / defer  (multi-page)
-   ============================================ */
-;(function () {
+/* ===================================================================
+   Aoki Family English — main.js
+   方向つきreveal / 控えめパララックス / ドロワー / FAQ / 予約フォーム（疑似送信）
+   ※ prefers-reduced-motion は無視して常時アニメ（フロー書§1③の裁定）
+   =================================================================== */
+(() => {
   'use strict';
+  const doc = document.documentElement;
+  doc.classList.remove('no-js');
 
-  /* ---------- Utility ---------- */
-  const $ = (s, p) => (p || document).querySelector(s);
-  const $$ = (s, p) => [...(p || document).querySelectorAll(s)];
-  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, ctx = document) => ctx.querySelector(s);
+  const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
 
-  /* ==============================================
-     1. Scroll Animation (IntersectionObserver)
-     ============================================== */
-  function initScrollAnimations () {
-    if (prefersReducedMotion()) {
-      $$('.fade-in').forEach(el => el.classList.add('fade-in--visible'));
-      $$('.stagger').forEach(el => el.classList.add('stagger--visible'));
-      return;
+  /* ---------- ヘッダー（下スクロールで隠す・上端以外は地を敷く） ---------- */
+  const header = $('.l-header');
+  let lastY = window.scrollY;
+  const onHeader = () => {
+    const y = window.scrollY;
+    if (header) {
+      header.classList.toggle('is-solid', y > 40);
+      header.classList.toggle('is-hidden', y > 320 && y > lastY && !document.body.classList.contains('is-locked'));
     }
-    const fadeObs = new IntersectionObserver(
-      entries => entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('fade-in--visible'); fadeObs.unobserve(e.target); }
-      }),
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    $$('.fade-in').forEach(el => fadeObs.observe(el));
-
-    const staggerObs = new IntersectionObserver(
-      entries => entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('stagger--visible'); staggerObs.unobserve(e.target); }
-      }),
-      { threshold: 0.08 }
-    );
-    $$('.stagger').forEach(el => staggerObs.observe(el));
-  }
-
-  /* ==============================================
-     2. Header Scroll Effect
-     ============================================== */
-  function initHeaderScroll () {
-    const header = $('.header');
-    if (!header) return;
-    let ticking = false;
-    const update = () => { header.classList.toggle('header--scrolled', window.scrollY > 20); ticking = false; };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    update();
-  }
-
-  /* ==============================================
-     3. Mobile Menu (Hamburger → Drawer)
-     ============================================== */
-  function initMobileMenu () {
-    const hamburger = $('.header__hamburger');
-    const drawer = $('.drawer');
-    const overlay = $('.drawer-overlay');
-    if (!hamburger || !drawer || !overlay) return;
-
-    const toggle = (open) => {
-      const isOpen = typeof open === 'boolean' ? open : !drawer.classList.contains('drawer--open');
-      drawer.classList.toggle('drawer--open', isOpen);
-      overlay.classList.toggle('drawer-overlay--open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-
-      const bars = $$('span', hamburger);
-      if (isOpen) {
-        bars[0].style.transform = 'translateY(6px) rotate(45deg)';
-        bars[1].style.opacity = '0';
-        bars[2].style.transform = 'translateY(-6px) rotate(-45deg)';
-      } else {
-        bars[0].style.transform = ''; bars[1].style.opacity = ''; bars[2].style.transform = '';
-      }
-    };
-
-    hamburger.addEventListener('click', () => toggle());
-    overlay.addEventListener('click', () => toggle(false));
-    $$('.drawer__link', drawer).forEach(link => link.addEventListener('click', () => toggle(false)));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && drawer.classList.contains('drawer--open')) toggle(false);
-    });
-  }
-
-  /* ==============================================
-     4. Smooth Scroll (in-page anchor links)
-     ============================================== */
-  function initSmoothScroll () {
-    $$('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', e => {
-        const id = link.getAttribute('href');
-        if (id === '#' || id.length < 2) return;
-        const target = $(id);
-        if (!target) return;
-        e.preventDefault();
-        const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-        const y = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
-        window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      });
-    });
-  }
-
-  /* ==============================================
-     5. Course Detail Modal
-     ============================================== */
-  const courseData = {
-    kids: {
-      name: 'キッズプラン', target: '対象: 3歳〜12歳',
-      badge: 'course-detail__badge--kids', badgeLabel: 'Kids',
-      desc: '歌・ゲーム・絵本を通じて、自然に英語を習得するプログラムです。年齢に応じたクラス分けで、お子さま一人ひとりのペースに合わせたレッスンを行います。楽しみながらフォニックスの基礎を身につけ、英語の「音」に親しみます。',
-      price: '¥8,800', period: '月額（税込）/ 週1回・50分',
-      features: [
-        'グループレッスン（最大6名の少人数制）', '教材費込み',
-        '年齢別クラス分け（3〜6歳 / 7〜12歳）',
-        'ハロウィン・クリスマス等イベント参加費込み',
-        '歌・ゲーム・フォニックスを使った楽しいレッスン'
-      ]
-    },
-    mothers: {
-      name: 'マザーズプラン', target: '対象: お母さん・女性',
-      badge: 'course-detail__badge--mothers', badgeLabel: 'Mothers',
-      desc: '日常英会話・旅行英語・ママ友同士で楽しめるグループレッスンです。お子さま連れでの参加もOK。リラックスした雰囲気の中で、自分のペースで英語力を伸ばせます。レッスン後にはティータイムも。',
-      price: '¥9,900', period: '月額（税込）/ 週1回・60分',
-      features: [
-        'グループレッスン（最大4名の少人数制）', '教材費込み',
-        'お子さま同伴OK（キッズスペース有）', 'ティータイム付き',
-        '日常会話・旅行英語・趣味の英語に対応'
-      ]
-    },
-    fathers: {
-      name: 'ファザーズプラン', target: '対象: お父さん・男性',
-      badge: 'course-detail__badge--fathers', badgeLabel: 'Fathers',
-      desc: 'ビジネス英語から日常会話まで、幅広いニーズに対応するプランです。家庭でもお子さまと英語でコミュニケーションが取れるよう、実践的なフレーズを中心に学びます。',
-      price: '¥9,900', period: '月額（税込）/ 週1回・60分',
-      features: [
-        'グループレッスン（最大4名の少人数制）', '教材費込み',
-        'ビジネス英語対応（プレゼン・メール等）',
-        '日常会話・親子英語もカバー', '土曜クラスあり'
-      ]
-    }
+    lastY = y;
   };
 
-  function initCourseModal () {
-    const modal = $('#courseModal');
-    if (!modal) return;
-    $$('[data-course]').forEach(card => {
-      card.addEventListener('click', () => {
-        const data = courseData[card.dataset.course];
-        if (!data) return;
-        renderCourseModal(data);
-        openModal(modal);
-      });
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
-      });
-    });
-  }
-
-  function renderCourseModal (data) {
-    const modal = $('#courseModal');
-    const body = $('.course-modal__body', modal);
-    if (!body) return;
-    const badgeColor = data.badge.includes('kids') ? 'var(--c-kids)'
-                     : data.badge.includes('mothers') ? 'var(--c-mothers)'
-                     : 'var(--c-fathers)';
-    body.innerHTML = `
-      <div class="course-detail__header">
-        <span class="course-detail__badge" style="background:${badgeColor}">${data.badgeLabel}</span>
-        <div class="course-detail__info">
-          <h3 class="course-detail__name">${data.name}</h3>
-          <p class="course-detail__target">${data.target}</p>
-        </div>
-      </div>
-      <div class="course-detail__section">
-        <h4 class="course-detail__section-title">コース内容</h4>
-        <p class="course-detail__desc">${data.desc}</p>
-      </div>
-      <div class="course-detail__section">
-        <h4 class="course-detail__section-title">特徴</h4>
-        <ul class="course-detail__features">${data.features.map(f => `<li>${f}</li>`).join('')}</ul>
-      </div>
-      <div class="course-detail__price">${data.price} <span>${data.period}</span></div>
-      <div style="text-align:center"><button class="btn btn--primary" id="courseToBookingBtn">このコースで体験を申し込む</button></div>
-    `;
-    const toBookingBtn = body.querySelector('#courseToBookingBtn');
-    if (toBookingBtn) {
-      toBookingBtn.addEventListener('click', () => {
-        closeModal($('#courseModal'));
-        resetBookingForm();
-        const courseSelect = $('#bookingCourse');
-        if (courseSelect) courseSelect.value = data.name;
-        openModal($('#bookingModal'));
-      });
-    }
-  }
-
-  /* ==============================================
-     6. Booking Modal (Flatpickr + Validation)
-     ============================================== */
-  let flatpickrInstance = null;
-
-  function initBookingModal () {
-    const modal = $('#bookingModal');
-    if (!modal) return;
-
-    $$('[data-open-booking]').forEach(btn => {
-      btn.addEventListener('click', () => { resetBookingForm(); openModal(modal); });
-    });
-
-    const dateInput = $('#bookingDate');
-    if (dateInput && typeof flatpickr !== 'undefined') {
-      flatpickrInstance = flatpickr(dateInput, {
-        locale: 'ja', enableTime: true, dateFormat: 'Y-m-d H:i',
-        minDate: 'today', minuteIncrement: 30, time_24hr: true, disableMobile: true,
-        disable: [function (date) { return date.getDay() === 0; }]
-      });
-    }
-
-    const form = $('#bookingForm');
-    if (form) form.addEventListener('submit', e => { e.preventDefault(); if (validateBookingForm()) showConfirmStep(); });
-
-    const confirmBtn = $('#confirmSend');
-    if (confirmBtn) confirmBtn.addEventListener('click', () => sendBooking());
-
-    const backBtn = $('#confirmBack');
-    if (backBtn) backBtn.addEventListener('click', () => { $('#bookingStep1').style.display = ''; $('#bookingStep2').style.display = 'none'; });
-  }
-
-  function validateBookingForm () {
-    let valid = true;
-    const name = $('#bookingName'), email = $('#bookingEmail');
-    $$('.booking-form__group--error').forEach(g => g.classList.remove('booking-form__group--error'));
-    if (!name.value.trim()) { name.closest('.booking-form__group').classList.add('booking-form__group--error'); valid = false; }
-    if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-      email.closest('.booking-form__group').classList.add('booking-form__group--error'); valid = false;
-    }
-    return valid;
-  }
-
-  function showConfirmStep () {
-    const fields = {
-      'お名前': $('#bookingName').value,
-      'メールアドレス': $('#bookingEmail').value,
-      '電話番号': $('#bookingTel').value || '未入力',
-      '希望コース': $('#bookingCourse').value || '未選択',
-      '希望日時': $('#bookingDate').value || '未選択',
-      'メッセージ': $('#bookingMessage').value || 'なし'
-    };
-    let rows = '';
-    Object.entries(fields).forEach(([k, v]) => { rows += `<tr><th>${k}</th><td>${escapeHtml(v)}</td></tr>`; });
-    $('#confirmTableBody').innerHTML = rows;
-    $('#bookingStep1').style.display = 'none';
-    $('#bookingStep2').style.display = '';
-  }
-
-  /* デモ仕様: 実際のネットワーク送信は行わない（無断送信防止）。
-     本番運用時は下の setTimeout を Formspree 等の fetch に差し替える。 */
-  function sendBooking () {
-    const hp = $('#hpField');
-    if (hp && hp.value) return; /* honeypot triggered */
-    const btn = $('#confirmSend');
-    if (btn) { btn.disabled = true; btn.textContent = '送信中...'; }
-    setTimeout(showBookingComplete, 600);
-  }
-
-  function showBookingComplete () {
-    $('#bookingStep1').style.display = 'none';
-    $('#bookingStep2').style.display = 'none';
-    $('#bookingStep3').style.display = '';
-  }
-
-  function resetBookingForm () {
-    const form = $('#bookingForm');
-    if (form) form.reset();
-    if (flatpickrInstance) flatpickrInstance.clear();
-    $$('.booking-form__group--error').forEach(g => g.classList.remove('booking-form__group--error'));
-    const s1 = $('#bookingStep1'), s2 = $('#bookingStep2'), s3 = $('#bookingStep3');
-    if (s1) s1.style.display = ''; if (s2) s2.style.display = 'none'; if (s3) s3.style.display = 'none';
-    const btn = $('#confirmSend');
-    if (btn) { btn.disabled = false; btn.textContent = '送信する'; }
-  }
-
-  /* ==============================================
-     7. FAQ Accordion
-     ============================================== */
-  function initFAQ () {
-    $$('.faq-item__q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const answer = item.querySelector('.faq-item__a');
-        const wasOpen = item.classList.contains('faq-item--open');
-        $$('.faq-item--open').forEach(el => {
-          el.classList.remove('faq-item--open');
-          el.querySelector('.faq-item__a').style.maxHeight = '';
-          el.querySelector('.faq-item__q').setAttribute('aria-expanded', 'false');
+  /* ---------- reveal（方向つき・stagger） ---------- */
+  const revealTargets = $$('[data-r]');
+  $$('[data-stagger]').forEach((wrap) => {
+    [...wrap.children].forEach((child, i) => child.style.setProperty('--i', i));
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          setTimeout(() => e.target.classList.add('is-settled'), 1000);
+          io.unobserve(e.target);
         });
-        if (!wasOpen) {
-          item.classList.add('faq-item--open');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-in', 'is-settled'));
+  }
+
+  /* ---------- パララックス（transform未使用の装飾のみ・控えめ） ---------- */
+  const isShot = location.search.indexOf('shot=') !== -1;
+  const parallaxEls = isShot ? [] : $$('[data-depth]');
+  let ticking = false;
+  const applyParallax = () => {
+    const vh = window.innerHeight;
+    parallaxEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const depth = parseFloat(el.dataset.depth) || 0.08;
+      const offset = (r.top + r.height / 2 - vh / 2) * depth * -1;
+      el.style.setProperty('--par', `${Math.max(-90, Math.min(90, offset)).toFixed(1)}px`);
     });
-  }
-
-  /* ==============================================
-     8. Sticky CTA (works on every page)
-     ============================================== */
-  function initStickyCTA () {
-    const stickyCta = $('.sticky-cta');
-    if (!stickyCta) return;
-    const hero = $('#hero');
-    const ctaSection = $('#cta');
-    let ticking = false;
-    const update = () => {
-      const scrollY = window.scrollY;
-      const winH = window.innerHeight;
-      let visible;
-      if (hero && ctaSection) {
-        const heroBottom = hero.offsetTop + hero.offsetHeight;
-        const ctaTop = ctaSection.offsetTop - winH;
-        visible = scrollY > heroBottom && scrollY < ctaTop;
-      } else {
-        const docH = document.documentElement.scrollHeight;
-        visible = scrollY > 460 && (scrollY + winH) < (docH - 300);
-      }
-      stickyCta.classList.toggle('sticky-cta--visible', visible);
+  };
+  const onScroll = () => {
+    onHeader();
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      applyParallax();
       ticking = false;
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { window.requestAnimationFrame(update); ticking = true; } }, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-  }
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', applyParallax);
+  applyParallax();
+  onHeader();
 
-  /* ==============================================
-     9. Scroll-to-top
-     ============================================== */
-  function initScrollTop () {
-    const btn = $('.scroll-top');
-    if (!btn) return;
-    let ticking = false;
-    const update = () => { btn.classList.toggle('scroll-top--visible', window.scrollY > 600); ticking = false; };
-    window.addEventListener('scroll', () => { if (!ticking) { window.requestAnimationFrame(update); ticking = true; } }, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
-  }
+  /* ---------- ドロワー ---------- */
+  const burger = $('.l-header__burger');
+  const drawer = $('.l-drawer');
+  const setDrawer = (open) => {
+    if (!burger || !drawer) return;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    drawer.hidden = !open;
+    document.body.classList.toggle('is-locked', open);
+  };
+  burger?.addEventListener('click', () => setDrawer(drawer.hidden));
+  $$('.l-drawer__links a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
-  /* ==============================================
-     10. Year Auto-Update
-     ============================================== */
-  function initYear () {
-    $$('#footerYear').forEach(el => { el.textContent = new Date().getFullYear(); });
-  }
-
-  /* ==============================================
-     Modal Utility
-     ============================================== */
-  function openModal (modal) {
-    modal.classList.add('modal--open');
-    document.body.style.overflow = 'hidden';
-    const closeBtn = modal.querySelector('.modal__close');
-    if (closeBtn) setTimeout(() => closeBtn.focus(), 100);
-  }
-  function closeModal (modal) {
-    modal.classList.remove('modal--open');
-    document.body.style.overflow = '';
-  }
-  function initModals () {
-    $$('.modal__close').forEach(btn => btn.addEventListener('click', () => { const m = btn.closest('.modal'); if (m) closeModal(m); }));
-    $$('.modal__overlay').forEach(ov => ov.addEventListener('click', () => { const m = ov.closest('.modal'); if (m) closeModal(m); }));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('.modal--open'); if (m) closeModal(m); } });
-  }
-
-  function escapeHtml (str) {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-  }
-
-  /* ==============================================
-     INIT
-     ============================================== */
-  document.addEventListener('DOMContentLoaded', () => {
-    initScrollAnimations();
-    initHeaderScroll();
-    initMobileMenu();
-    initSmoothScroll();
-    initCourseModal();
-    initBookingModal();
-    initFAQ();
-    initStickyCTA();
-    initScrollTop();
-    initYear();
-    initModals();
+  /* ---------- FAQ ---------- */
+  $$('.p-faq__item').forEach((item) => {
+    const q = $('.p-faq__q', item);
+    const a = $('.p-faq__a', item);
+    if (!q || !a) return;
+    const id = a.id || `faq-${Math.random().toString(36).slice(2, 8)}`;
+    a.id = id;
+    q.setAttribute('aria-expanded', 'false');
+    q.setAttribute('aria-controls', id);
+    q.addEventListener('click', () => {
+      const open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', String(open));
+    });
   });
 
+  /* ---------- 予約フォーム（モーダル / ページ内 共通ロジック・実送信なし） ---------- */
+  const LABELS = { name: 'お名前', email: 'メールアドレス', tel: '電話番号', course: '希望コース', date: '希望日時', message: 'メッセージ' };
+
+  const setupForm = (scope) => {
+    const form = $('.p-form', scope);
+    const confirm = $('.p-confirm', scope);
+    const done = $('.p-done', scope);
+    if (!form || !confirm || !done) return null;
+    const list = $('.p-confirm__list', confirm);
+
+    const showStep = (step) => {
+      form.hidden = step !== 'form';
+      confirm.hidden = step !== 'confirm';
+      done.hidden = step !== 'done';
+    };
+
+    const validate = () => {
+      let ok = true;
+      $$('.p-form__row', form).forEach((row) => {
+        const field = $('input, select, textarea', row);
+        if (!field || !field.required) return;
+        const valid = field.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()) : field.value.trim() !== '';
+        row.classList.toggle('is-error', !valid);
+        if (!valid && ok) {
+          field.focus();
+          ok = false;
+        }
+      });
+      return ok;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+      if ($('[name="website"]', form)?.value) return; // ハニーポット
+      list.innerHTML = '';
+      new FormData(form).forEach((value, key) => {
+        if (key === 'website' || !String(value).trim()) return;
+        const row = document.createElement('div');
+        row.innerHTML = `<dt>${LABELS[key] || key}</dt><dd></dd>`;
+        $('dd', row).textContent = value;
+        list.appendChild(row);
+      });
+      showStep('confirm');
+      confirm.scrollIntoView({ block: 'nearest' });
+    });
+
+    $('[data-back]', confirm)?.addEventListener('click', () => showStep('form'));
+    $('[data-send]', confirm)?.addEventListener('click', () => {
+      // デモサイトのため実送信は行わない（受注後にフォーム送信先を接続）
+      showStep('done');
+      form.reset();
+    });
+
+    return { showStep, form };
+  };
+
+  /* モーダル */
+  const modal = $('.p-modal');
+  const modalCtl = modal ? setupForm(modal) : null;
+  let lastFocused = null;
+
+  const openModal = () => {
+    if (!modal) return;
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    modalCtl?.showStep('form');
+    setDrawer(false);
+    $('input, button', modal)?.focus();
+  };
+  const closeModal = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('is-locked');
+    lastFocused?.focus();
+  };
+  $$('[data-open-booking]').forEach((b) => b.addEventListener('click', openModal));
+  $$('[data-close-booking]').forEach((b) => b.addEventListener('click', closeModal));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (modal && !modal.hidden) closeModal();
+    else if (drawer && !drawer.hidden) setDrawer(false);
+  });
+  modal?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('a[href], button:not([disabled]), input, select, textarea', modal).filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  /* ページ内フォーム（contact） */
+  const inline = $('.p-inlineform__panel');
+  if (inline) setupForm(inline);
+
+  /* コース選択のプリセット（例: course.html の「このコースで体験する」） */
+  $$('[data-book-course]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sel = modal ? $('#f-course', modal) : null;
+      if (sel) sel.value = btn.dataset.bookCourse;
+    });
+  });
+
+  /* 撮影用フラグ（?shot= でreveal全出し・追従UI非表示。通常表示に影響なし） */
+  if (location.search.indexOf('shot=') !== -1) {
+    doc.classList.add('is-shot');
+    revealTargets.forEach((el) => el.classList.add('is-in', 'is-settled'));
+    $$('.l-sidecta, .l-header').forEach((el) => (el.style.display = 'none'));
+  }
 })();
