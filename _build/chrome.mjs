@@ -5,7 +5,7 @@ export { decoField, photoDust, PHOTOS };
 
 export const SITE = {
   name: 'Aoki Family English',
-  origin: 'https://sumiyakaa.github.io/aoki-family-english',
+  origin: 'https://sumiyakastudio.github.io/aoki-family-english',
   tel: '03-XXXX-XXXX',
   hours: '平日 10:00〜19:00 ／ 土曜 9:00〜17:00',
   zip: '〒156-0052',
